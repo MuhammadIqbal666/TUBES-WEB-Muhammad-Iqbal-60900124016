@@ -12,62 +12,80 @@ $stats = [
     'total_peserta' => $pdo->query("SELECT COUNT(*) FROM peserta")->fetchColumn(),
     'peserta_aktif' => $pdo->query("SELECT COUNT(*) FROM peserta WHERE is_active = 1")->fetchColumn(),
     'match_pending' => $pdo->query("SELECT COUNT(*) FROM pertandingan WHERE status = 'pending'")->fetchColumn(),
-    'match_live'    => $pdo->query("SELECT COUNT(*) FROM pertandingan WHERE status = 'live'")->fetchColumn(),
+    'match_live' => $pdo->query("SELECT COUNT(*) FROM pertandingan WHERE status = 'live'")->fetchColumn(),
     'match_selesai' => $pdo->query("SELECT COUNT(*) FROM pertandingan WHERE status = 'selesai'")->fetchColumn(),
 ];
 ?>
-<div class="mb-8">
-    <h1 class="text-3xl font-extrabold text-white mb-2">Dashboard Admin</h1>
-    <p class="text-slate-400">Selamat datang kembali, <?= htmlspecialchars($currentUser['username']) ?>. Kelola turnamen Anda dari sini.</p>
+<div class="mb-4 animate-slide-up">
+    <h1 class="h3 fw-bold text-light mb-2">Dashboard Admin</h1>
+    <p class="text-slate">Selamat datang kembali, <?= htmlspecialchars($currentUser['username']) ?>. Kelola turnamen
+        Anda dari sini.</p>
 </div>
 
 <!-- STATISTIK KARTU -->
-<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
-    <div class="glass p-5 rounded-2xl border-l-4 border-blue-500">
-        <p class="text-slate-400 text-sm font-medium mb-1">Total Peserta</p>
-        <p class="text-3xl font-bold text-white"><?= $stats['total_peserta'] ?> <span class="text-sm font-normal text-slate-500">/ <?= $stats['peserta_aktif'] ?> Aktif</span></p>
+<div class="row g-4 mb-5 animate-slide-up" style="animation-delay: 0.1s;">
+    <div class="col-12 col-sm-6 col-lg-3">
+        <div class="glass-card h-100 p-4">
+            <p class="text-slate small fw-medium mb-1">Total Peserta</p>
+            <p class="h3 fw-bold text-light mb-0"><?= $stats['total_peserta'] ?> <span
+                    class="small fw-normal text-slate fs-6">/ <?= $stats['peserta_aktif'] ?> Aktif</span></p>
+        </div>
     </div>
-    <div class="glass p-5 rounded-2xl border-l-4 border-amber-500">
-        <p class="text-slate-400 text-sm font-medium mb-1">Match Pending</p>
-        <p class="text-3xl font-bold text-white"><?= $stats['match_pending'] ?></p>
+    <div class="col-12 col-sm-6 col-lg-3">
+        <div class="glass-card h-100 p-4">
+            <p class="text-slate small fw-medium mb-1">Match Pending</p>
+            <p class="h3 fw-bold text-light mb-0"><?= $stats['match_pending'] ?></p>
+        </div>
     </div>
-    <div class="glass p-5 rounded-2xl border-l-4 border-emerald-500">
-        <p class="text-slate-400 text-sm font-medium mb-1">Match Live</p>
-        <p class="text-3xl font-bold text-emerald-400"><?= $stats['match_live'] ?></p>
+    <div class="col-12 col-sm-6 col-lg-3">
+        <div class="glass-card h-100 p-4">
+            <p class="text-slate small fw-medium mb-1">Match Live</p>
+            <p class="h3 fw-bold text-emerald mb-0 d-flex align-items-center gap-2">
+                <?= $stats['match_live'] ?>
+                <?php if ($stats['match_live'] > 0): ?>
+                    <span class="pulse-indicator"></span>
+                <?php endif; ?>
+            </p>
+        </div>
     </div>
-    <div class="glass p-5 rounded-2xl border-l-4 border-slate-500">
-        <p class="text-slate-400 text-sm font-medium mb-1">Match Selesai</p>
-        <p class="text-3xl font-bold text-white"><?= $stats['match_selesai'] ?></p>
+    <div class="col-12 col-sm-6 col-lg-3">
+        <div class="glass-card h-100 p-4">
+            <p class="text-slate small fw-medium mb-1">Match Selesai</p>
+            <p class="h3 fw-bold text-light mb-0"><?= $stats['match_selesai'] ?></p>
+        </div>
     </div>
 </div>
 
 <!-- MENU MANAJEMEN -->
-<div class="grid md:grid-cols-2 gap-6">
-    
+<div class="row g-4 animate-slide-up" style="animation-delay: 0.2s;">
+
     <!-- Kelola Peserta -->
-    <div class="glass p-6 rounded-2xl hover:border-emerald-500/50 transition-colors group">
-        <div class="w-12 h-12 bg-emerald-500/20 text-emerald-400 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
-            👥
-        </div>
-        <h2 class="text-xl font-bold text-white mb-2">Kelola Peserta</h2>
-        <p class="text-slate-400 text-sm mb-6 min-h-[40px]">Tambah peserta baru, lihat daftar peserta aktif, edit, atau diskualifikasi peserta.</p>
-        
-        <div class="flex gap-3">
-            <a href="<?= BASE_URL ?>/peserta/list.php" class="flex-1 text-center py-2 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-medium text-white transition">Lihat Daftar</a>
-            <a href="<?= BASE_URL ?>/peserta/tambah.php" class="flex-1 text-center py-2 px-4 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-400 ring-1 ring-emerald-500/30 text-sm font-medium transition">Tambah Baru</a>
+    <div class="col-12 col-md-6">
+        <div class="glass-card h-100 p-4">
+            <div class="stat-icon emerald mb-3">👥</div>
+            <h2 class="h5 fw-bold text-light mb-2">Kelola Peserta</h2>
+            <p class="text-slate small mb-4" style="min-height: 40px;">Tambah peserta baru, lihat daftar peserta aktif,
+                edit, atau diskualifikasi peserta.</p>
+
+            <div class="d-flex gap-2">
+                <a href="<?= BASE_URL ?>/peserta/list.php" class="btn btn-outline flex-fill">Lihat Daftar</a>
+                <a href="<?= BASE_URL ?>/peserta/tambah.php" class="btn btn-primary flex-fill">Tambah Baru</a>
+            </div>
         </div>
     </div>
 
     <!-- Kelola Pertandingan -->
-    <div class="glass p-6 rounded-2xl hover:border-cyan-500/50 transition-colors group">
-        <div class="w-12 h-12 bg-cyan-500/20 text-cyan-400 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
-            🏸
-        </div>
-        <h2 class="text-xl font-bold text-white mb-2">Kelola Pertandingan & Skor</h2>
-        <p class="text-slate-400 text-sm mb-6 min-h-[40px]">Update skor pertandingan langsung, tentukan pemenang, dan atur status (live/selesai).</p>
-        
-        <div class="flex gap-3">
-            <a href="<?= BASE_URL ?>/index.php" class="flex-1 text-center py-2 px-4 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 ring-1 ring-cyan-500/30 text-sm font-medium transition">Update via Bagan</a>
+    <div class="col-12 col-md-6">
+        <div class="glass-card h-100 p-4">
+            <div class="stat-icon cyan mb-3">🏸</div>
+            <h2 class="h5 fw-bold text-light mb-2">Kelola Pertandingan & Skor</h2>
+            <p class="text-slate small mb-4" style="min-height: 40px;">Update skor pertandingan langsung, tentukan
+                pemenang, dan atur status (live/selesai).</p>
+
+            <div class="d-flex gap-2">
+                <a href="<?= BASE_URL ?>/bagan.php" class="btn btn-outline flex-fill text-cyan border-info">Update via
+                    Bagan</a>
+            </div>
         </div>
     </div>
 

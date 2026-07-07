@@ -14,6 +14,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (empty($nama_tim) || empty($kategori)) {
         $error = 'Nama tim dan kategori harus diisi.';
+    } elseif (preg_match('/^[\d\s]+$/', $nama_tim)) {
+        $error = 'Nama peserta tidak boleh hanya berisi angka.';
     } elseif (!in_array($kategori, ['tunggal', 'ganda'])) {
         $error = 'Kategori tidak valid.';
     } else {
@@ -39,54 +41,52 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 require_once __DIR__ . '/../includes/header.php';
 ?>
 
-<div class="max-w-2xl mx-auto">
-    <div class="mb-6 flex items-center gap-4">
-        <a href="<?= BASE_URL ?>/peserta/list.php" class="p-2 rounded-lg bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 transition">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-        </a>
-        <div>
-            <h1 class="text-2xl font-extrabold text-white">Tambah Peserta Baru</h1>
-            <p class="text-slate-400 text-sm">Daftarkan tim atau pemain ke dalam turnamen.</p>
+<div class="row justify-content-center animate-slide-up">
+    <div class="col-12 col-md-8 col-lg-6">
+        <div class="d-flex align-items-center gap-3 mb-4">
+            <a href="<?= BASE_URL ?>/peserta/list.php" class="btn btn-outline border-0 p-2">
+                <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+            </a>
+            <div>
+                <h1 class="h4 fw-bold text-light mb-1">Tambah Peserta Baru</h1>
+                <p class="text-slate small mb-0">Daftarkan tim atau pemain ke dalam turnamen.</p>
+            </div>
         </div>
-    </div>
 
-    <div class="glass p-6 md:p-8 rounded-2xl border border-slate-700/50">
-        <?php if ($error): ?>
-            <div class="bg-red-500/10 border border-red-500/30 rounded-xl p-4 mb-6 flex items-center gap-3">
-                <span class="text-red-400">⚠️</span>
-                <p class="text-red-400 text-sm font-medium"><?= htmlspecialchars($error) ?></p>
-            </div>
-        <?php endif; ?>
-
-        <form method="POST" action="" class="space-y-6">
-            <div>
-                <label for="nama_tim" class="block text-sm font-medium text-slate-300 mb-2">Nama Tim / Pemain</label>
-                <input type="text" id="nama_tim" name="nama_tim" required autofocus
-                    class="block w-full px-4 py-3 border border-slate-600 rounded-xl bg-slate-900/50 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 transition-colors shadow-inner"
-                    placeholder="Contoh: Garuda Smash">
-            </div>
-
-            <div>
-                <label for="kategori" class="block text-sm font-medium text-slate-300 mb-2">Kategori</label>
-                <div class="grid grid-cols-2 gap-4">
-                    <label class="relative flex items-center p-4 cursor-pointer rounded-xl border border-slate-600 bg-slate-900/50 hover:bg-slate-800 transition-colors">
-                        <input type="radio" name="kategori" value="tunggal" class="w-4 h-4 text-emerald-500 bg-slate-700 border-slate-600 focus:ring-emerald-500 focus:ring-2" required>
-                        <span class="ml-3 text-sm font-medium text-white">Tunggal</span>
-                    </label>
-                    <label class="relative flex items-center p-4 cursor-pointer rounded-xl border border-slate-600 bg-slate-900/50 hover:bg-slate-800 transition-colors">
-                        <input type="radio" name="kategori" value="ganda" class="w-4 h-4 text-emerald-500 bg-slate-700 border-slate-600 focus:ring-emerald-500 focus:ring-2">
-                        <span class="ml-3 text-sm font-medium text-white">Ganda</span>
-                    </label>
+        <div class="glass-panel">
+            <?php if ($error): ?>
+                <div class="alert-custom alert-danger">
+                    <span>⚠️</span>
+                    <span><?= htmlspecialchars($error) ?></span>
                 </div>
-            </div>
+            <?php endif; ?>
 
-            <div class="pt-4 border-t border-slate-800 flex justify-end gap-3">
-                <a href="<?= BASE_URL ?>/peserta/list.php" class="px-6 py-2.5 rounded-xl border border-slate-600 text-slate-300 hover:bg-slate-800 transition font-medium">Batal</a>
-                <button type="submit" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white shadow-lg shadow-emerald-500/25 transition-all transform hover:scale-105 font-medium">
-                    Simpan Peserta
-                </button>
-            </div>
-        </form>
+            <form method="POST" action="" class="d-flex flex-column gap-4">
+                <div>
+                    <label for="nama_tim" class="form-label">Nama Tim / Pemain</label>
+                    <input type="text" id="nama_tim" name="nama_tim" required autofocus class="form-control" placeholder="Contoh: Garuda Smash">
+                </div>
+
+                <div>
+                    <label class="form-label">Kategori</label>
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <input type="radio" class="btn-check" name="kategori" id="kat_tunggal" value="tunggal" required>
+                            <label class="btn btn-outline w-100" for="kat_tunggal">Tunggal</label>
+                        </div>
+                        <div class="col-6">
+                            <input type="radio" class="btn-check" name="kategori" id="kat_ganda" value="ganda">
+                            <label class="btn btn-outline w-100" for="kat_ganda">Ganda</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-4 border-top border-secondary d-flex justify-content-end gap-2 mt-2">
+                    <a href="<?= BASE_URL ?>/peserta/list.php" class="btn btn-outline">Batal</a>
+                    <button type="submit" class="btn btn-primary">Simpan Peserta</button>
+                </div>
+            </form>
+        </div>
     </div>
 </div>
 

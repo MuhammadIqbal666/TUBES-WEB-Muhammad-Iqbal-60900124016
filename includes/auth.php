@@ -11,6 +11,30 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+// Fitur Auto Logout (Idle Timeout) menggunakan eksplisit COOKIE (Sesuai Syarat Tugas)
+if (isset($_SESSION['user_id'])) {
+    $timeout_duration = 1800; // 30 menit
+    
+    // Cek apakah cookie aktivitas terakhir ada dan usianya melebihi batas waktu
+    if (isset($_COOKIE['last_activity']) && (time() - $_COOKIE['last_activity']) > $timeout_duration) {
+        // User idle terlalu lama
+        session_unset();
+        session_destroy();
+        
+        // Hapus cookie aktivitas karena sudah kedaluwarsa
+        setcookie('last_activity', '', time() - 3600, "/");
+        
+        // Mulai ulang sesi untuk pesan error flash
+        session_start();
+        $_SESSION['flash_error'] = 'Sesi Anda telah berakhir karena tidak ada aktivitas (Idle Timeout). Silakan login kembali.';
+        header('Location: ' . BASE_URL . '/login.php');
+        exit;
+    }
+    
+    // Perbarui atau buat Cookie waktu aktivitas terakhir dengan waktu saat ini (bertahan 30 menit)
+    setcookie('last_activity', time(), time() + $timeout_duration, "/");
+}
+
 /**
  * Cek apakah user sudah login
  */

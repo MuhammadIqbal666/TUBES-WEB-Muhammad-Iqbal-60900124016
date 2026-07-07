@@ -9,9 +9,11 @@ define('DB_NAME', 'db_netdrop');
 define('DB_USER', 'root');
 define('DB_PASS', '');
 
-// Base URL proyek (sesuaikan jika folder berbeda)
-// Contoh: jika diakses via http://localhost/NetDrop/
-define('BASE_URL', '/NetDrop');
+// Deteksi Base URL secara otomatis
+$project_root = str_replace('\\', '/', dirname(__DIR__));
+$document_root = str_replace('\\', '/', $_SERVER['DOCUMENT_ROOT']);
+$base_url = str_replace($document_root, '', $project_root);
+define('BASE_URL', $base_url);
 
 // Koneksi PDO
 try {
@@ -35,14 +37,20 @@ try {
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Error - NetDrop</title>
-        <script src="https://cdn.tailwindcss.com"></script>
+        <style>
+            body { background-color: #020617; color: #f87171; font-family: sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; }
+            .box { background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 1rem; padding: 2rem; max-width: 28rem; text-align: center; }
+            h1 { font-size: 1.25rem; font-weight: bold; margin-bottom: 0.5rem; }
+            p { color: #94a3b8; font-size: 0.875rem; }
+            code { color: #fca5a5; }
+        </style>
     </head>
-    <body class="bg-slate-950 flex items-center justify-center min-h-screen">
-        <div class="bg-red-500/10 border border-red-500/30 rounded-2xl p-8 max-w-md mx-4 text-center">
-            <div class="text-4xl mb-4">⚠️</div>
-            <h1 class="text-xl font-bold text-red-400 mb-2">Koneksi Database Gagal</h1>
-            <p class="text-slate-400 text-sm">Pastikan MySQL/XAMPP sudah berjalan dan database <code class="text-red-300">db_netdrop</code> sudah dibuat.</p>
-            <p class="text-slate-500 text-xs mt-4">Import file <code>database.sql</code> melalui phpMyAdmin.</p>
+    <body>
+        <div class="box">
+            <div style="font-size: 2.25rem; margin-bottom: 1rem;">⚠️</div>
+            <h1>Koneksi Database Gagal</h1>
+            <p>Pastikan MySQL/XAMPP sudah berjalan dan database <code>db_netdrop</code> sudah dibuat.</p>
+            <p style="margin-top: 1rem; font-size: 0.75rem; color: #64748b;">Import file <code>database.sql</code> melalui phpMyAdmin.</p>
         </div>
     </body>
     </html>
